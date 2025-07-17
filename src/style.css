@@ -1,0 +1,382 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.vanilla:hover {
+  filter: drop-shadow(0 0 2em #f7df1eaa);
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Enhanced Button Styling */
+button {
+  border-radius: 10px;
+  border: 1px solid rgba(79,140,255,0.18);
+  padding: 0.8em 1.6em;
+  font-size: 1.15em;
+  font-weight: 600;
+  font-family: inherit;
+  background: linear-gradient(135deg, rgba(79,140,255,0.85) 0%, rgba(100,108,255,0.7) 100%);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s, box-shadow 0.3s;
+  box-shadow: 0 2px 12px rgba(79,140,255,0.12);
+  letter-spacing: 0.02em;
+}
+button:hover:not(:disabled) {
+  border-color: #4f8cff;
+  background: linear-gradient(135deg, #4f8cff 0%, #646cff 100%);
+  box-shadow: 0 6px 24px rgba(79,140,255,0.18);
+  transform: translateY(-2px) scale(1.04);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto #4f8cff;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #888 0%, #aaa 100%);
+  box-shadow: none;
+}
+
+/* Enhanced Score Styling */
+.score {
+  font-size: 1.7em;
+  color: #4f8cff;
+  margin: 18px 0;
+  font-weight: bold;
+  text-shadow: 0 4px 12px rgba(79, 140, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(90deg, rgba(79,140,255,0.18) 0%, rgba(100,108,255,0.12) 100%);
+  border-radius: 12px;
+  padding: 0.7em 1.2em;
+  box-shadow: 0 2px 8px rgba(79,140,255,0.10);
+}
+.score::before {
+  content: '⭐';
+  font-size: 1.3em;
+  color: #fff;
+  background: #4f8cff;
+  border-radius: 50%;
+  padding: 0.2em 0.4em;
+  box-shadow: 0 2px 8px rgba(79,140,255,0.15);
+}
+
+/* Progress and scoring */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #333;
+  border-radius: 10px;
+  margin: 20px 0;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #646cff 0%, #42b983 100%);
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 10px;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Tutorial step styling */
+#tutorial-step {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#step-prompt {
+  font-size: 1.35em;
+  margin-bottom: 1.1rem;
+  color: #4f8cff;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(79,140,255,0.12);
+  letter-spacing: 0.01em;
+}
+
+.command-explanation {
+  color: #b8d1ff;
+  font-size: 1.05em;
+  margin: 18px 0;
+  text-align: left;
+  padding: 18px;
+  background: linear-gradient(90deg, rgba(79,140,255,0.12) 0%, rgba(100,108,255,0.09) 100%);
+  border-radius: 10px;
+  border-left: 5px solid #4f8cff;
+  line-height: 1.7;
+  box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+}
+
+/* Input and button styling */
+#command-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px 18px;
+  font-size: 1.15em;
+  border: 2px solid rgba(79,140,255,0.18);
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(79,140,255,0.08) 0%, rgba(100,108,255,0.05) 100%);
+  color: #fff;
+  margin: 12px 0;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+}
+
+#command-input:focus {
+  outline: none;
+  border-color: #4f8cff;
+  box-shadow: 0 0 0 4px rgba(79,140,255,0.18);
+  transform: scale(1.03);
+}
+
+#command-input::placeholder {
+  color: #b8d1ff;
+  opacity: 0.7;
+}
+
+#submit-btn {
+  background: linear-gradient(135deg, #646cff 0%, #535bf2 100%);
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.1em;
+  margin: 10px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(100, 108, 255, 0.3);
+}
+
+#submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(100, 108, 255, 0.4);
+}
+
+#submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+#submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tooltip styling */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  margin-left: 12px;
+  cursor: help;
+}
+
+.tooltip span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #646cff;
+  color: white;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 250px;
+  background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+  color: #fff;
+  text-align: left;
+  border-radius: 8px;
+  padding: 12px;
+  position: absolute;
+  z-index: 100;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid #555;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.tooltip .tooltip-text::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #2a2a2a transparent transparent transparent;
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+/* Feedback styling */
+#feedback {
+  margin: 15px 0;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  min-height: 20px;
+  transition: all 0.3s ease;
+}
+
+#feedback:not(:empty) {
+  background: rgba(66, 185, 131, 0.2);
+  border: 1px solid rgba(66, 185, 131, 0.4);
+  color: #42b983;
+}
+
+/* Repository visual area */
+#repo-visual {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 2px dashed #444;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  transition: all 0.3s ease;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#repo-visual:not(:empty) {
+  border-color: #646cff;
+  background: rgba(100, 108, 255, 0.05);
+}
+
+/* Visual elements */
+.git-visual-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.git-visual-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.git-visual-item div {
+  font-size: 0.9em;
+  color: #e0e0e0;
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
