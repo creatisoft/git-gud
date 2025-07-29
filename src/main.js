@@ -2,7 +2,6 @@
 const app = document.getElementById('app');
 app.innerHTML = `
   <h1>🚀 Git Gud: Learn Git Commands!</h1>
-  <div class="score">Score: <span id="score">0</span> points</div>
   <div class="progress-bar">
     <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
   </div>
@@ -42,7 +41,6 @@ const steps = [
     prompt: 'Type <span style="color:#42b983;font-weight:bold">git init</span> to start your repository.',
     command: 'git init',
     explanation: 'The git init command creates a new Git repository. It transforms your folder into a version-controlled workspace.',
-    points: 10,
     help: 'This command creates a .git directory with subdirectories for objects, refs/heads, refs/tags, and template files.',
     action: () => {
       createVisualElement(`
@@ -226,9 +224,7 @@ const steps = [
 ];
 
 let currentStep = 0;
-let score = 0;
 
-const scoreElement = document.getElementById('score');
 const progressFill = document.getElementById('progress-fill');
 const commandExplanation = document.getElementById('command-explanation');
 const commandHelp = document.getElementById('command-help');
@@ -344,31 +340,6 @@ function updateProgress() {
   progressFill.style.width = `${progress}%`;
 }
 
-function updateScore(points) {
-  const oldScore = score;
-  score += points;
-  
-  // Animate score change
-  const scoreSpan = document.getElementById('score');
-  scoreSpan.style.animation = 'scoreUp 0.6s ease-out';
-  
-  // Count up animation
-  let current = oldScore;
-  const increment = points / 20;
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= score) {
-      current = score;
-      clearInterval(timer);
-    }
-    scoreSpan.textContent = Math.floor(current);
-  }, 30);
-  
-  setTimeout(() => {
-    scoreSpan.style.animation = '';
-  }, 600);
-}
-
 function updateStep() {
   const step = steps[currentStep];
   stepPrompt.innerHTML = step.prompt;
@@ -408,7 +379,6 @@ button.onclick = () => {
     button.textContent = '✅ Correct!';
     
     steps[currentStep].action();
-    updateScore(steps[currentStep].points || 10);
     currentStep++;
     
     if (currentStep < steps.length) {
